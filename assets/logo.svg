@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">CHC Review Studio</title>
+  <desc id="desc">A document with an editorial margin and completed review mark.</desc>
+  <rect x="16" y="16" width="224" height="224" rx="28" fill="#142A33"/>
+  <path d="M66 44h88l40 40v128H66z" fill="#FCFBF7"/>
+  <path d="M154 44v40h40z" fill="#D8DED9"/>
+  <rect x="88" y="91" width="8" height="88" fill="#8F461F"/>
+  <rect x="113" y="103" width="54" height="8" fill="#8E9A9F"/>
+  <rect x="113" y="126" width="43" height="8" fill="#8E9A9F"/>
+  <path d="m113 162 13 13 30-32" fill="none" stroke="#346B52" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>
