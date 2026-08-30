@@ -1,0 +1,24 @@
+# Build output
+bin/
+obj/
+dist/
+chc-review.ico
+*.pdb
+
+# Review data and exports
+*.chcreview
+*.chcreview.bak
+*.csv
+*.html
+
+# User and editor files
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+
+# Retired WinForms prototype (kept locally for reference)
+MainForm.cs
+Program.cs

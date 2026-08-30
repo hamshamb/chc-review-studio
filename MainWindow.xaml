@@ -1,0 +1,287 @@
+<Window x:Class="CHCReviewStudio.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CHC Review Studio" Width="1460" Height="900" MinWidth="1050" MinHeight="700"
+        WindowStartupLocation="CenterScreen" KeyDown="Window_KeyDown" Closing="Window_Closing">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="64"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="28"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource PaperBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+            <Grid Margin="18,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="260"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border Width="38" Height="38" Background="{StaticResource InkBrush}" CornerRadius="5" VerticalAlignment="Center" Margin="0,0,12,0">
+                    <Grid>
+                        <TextBlock Text="C" Foreground="White" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Border BorderBrush="#D8A37C" BorderThickness="0,0,2,0" Width="20" Height="24" HorizontalAlignment="Center"/>
+                    </Grid>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="TitleText" Text="Untitled review" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}"/>
+                        <Button Content="Properties" Style="{StaticResource QuietButton}" Padding="9,2" Margin="8,0,0,0" Click="Properties_Click"/>
+                    </StackPanel>
+                    <TextBlock x:Name="SaveStateText" Text="Not saved" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="12,0,18,0">
+                    <TextBlock x:Name="TopScoreText" Text="Unscored" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                    <TextBlock x:Name="TopProgressText" Text="0 criteria rated" Foreground="{StaticResource MutedBrush}" FontSize="12" HorizontalAlignment="Right"/>
+                </StackPanel>
+                <TextBox x:Name="GlobalSearchBox" Grid.Column="3" Margin="0,14" ToolTip="Search this review (Ctrl+Shift+F)" TextChanged="GlobalSearchBox_TextChanged"/>
+                <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                    <Button Content="Save" Click="Save_Click" Margin="0,0,8,0"/>
+                    <Button Content="Export review" Style="{StaticResource PrimaryButton}" Click="Export_Click"/>
+                    <Button Content="⋯" FontSize="18" Width="38" Padding="0" Margin="8,0,0,0" Click="More_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border x:Name="ProblemBar" Grid.Row="1" Background="#FFF2E4" BorderBrush="#E4B979" BorderThickness="0,0,0,1" Padding="16,9" Visibility="Collapsed">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                    <Button x:Name="ProblemRetryButton" Content="Retry" Padding="10,4" Margin="8,0" Click="ProblemRetry_Click"/>
+                    <Button Content="Details" Padding="10,4" Margin="0,0,8,0" Click="ProblemDetails_Click"/>
+                    <Button Content="Dismiss" Padding="10,4" Click="ProblemDismiss_Click"/>
+                </StackPanel>
+                <TextBlock x:Name="ProblemText" Foreground="{StaticResource OchreBrush}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="LeftColumn" Width="244" MinWidth="52"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*" MinWidth="430"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition x:Name="RightColumn" Width="340" MinWidth="280"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#F7F7F3" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+                <DockPanel Margin="12,16">
+                    <Button x:Name="CollapseLeftButton" Content="Collapse outline" DockPanel.Dock="Bottom" Style="{StaticResource QuietButton}" HorizontalContentAlignment="Left" Click="CollapseLeft_Click"/>
+                    <StackPanel>
+                        <TextBlock Text="REVIEW WORKSPACE" Style="{StaticResource SectionLabel}" Margin="12,0,0,10"/>
+                        <Button x:Name="DocumentNav" Style="{StaticResource NavButton}" Click="DocumentNav_Click">
+                            <DockPanel><TextBlock Text="Document" FontWeight="SemiBold"/><TextBlock x:Name="DocumentStateText" Text="No source" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Right"/></DockPanel>
+                        </Button>
+                        <Button x:Name="RubricNav" Style="{StaticResource NavButton}" Click="RubricNav_Click">
+                            <DockPanel><TextBlock Text="Rubric" FontWeight="SemiBold"/><TextBlock x:Name="RubricCountText" Text="0/0" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Right"/></DockPanel>
+                        </Button>
+                        <Button x:Name="FindingsNav" Style="{StaticResource NavButton}" Click="FindingsNav_Click">
+                            <DockPanel><TextBlock Text="Findings" FontWeight="SemiBold"/><TextBlock x:Name="FindingsCountText" Text="0" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Right"/></DockPanel>
+                        </Button>
+                        <Button x:Name="DecisionNav" Style="{StaticResource NavButton}" Click="DecisionNav_Click">
+                            <DockPanel><TextBlock Text="Decision" FontWeight="SemiBold"/><TextBlock x:Name="DecisionStateText" Text="Draft" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Right"/></DockPanel>
+                        </Button>
+                        <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Margin="0,12,0,12"/>
+                        <TextBlock x:Name="QueueHeading" Text="CATEGORIES" Style="{StaticResource SectionLabel}" Margin="12,0,0,8"/>
+                        <ListBox x:Name="CategoryQueue" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="CategoryQueue_SelectionChanged">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Padding="10,8" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="3">
+                                        <DockPanel>
+                                            <TextBlock Text="{Binding Progress}" Foreground="{StaticResource MutedBrush}" DockPanel.Dock="Right"/>
+                                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <ListBox x:Name="OutlineList" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed" SelectionChanged="OutlineList_SelectionChanged">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Padding="8,5" Foreground="{StaticResource InkBrush}"/>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="Transparent" ResizeDirection="Columns"/>
+
+            <Grid Grid.Column="2" Background="{StaticResource CanvasBrush}">
+                <Grid x:Name="DocumentPage" Margin="22,18">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <DockPanel Margin="0,0,0,14">
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                            <TextBox x:Name="SourceSearchBox" Width="210" ToolTip="Search source (Ctrl+F)"/>
+                            <Button Content="Find" Margin="8,0,0,0" Click="SourceFind_Click"/>
+                            <Button Content="Next" Margin="8,0,0,0" Click="SourceFindNext_Click"/>
+                        </StackPanel>
+                        <StackPanel><TextBlock Text="Document" Style="{StaticResource PaneHeading}"/><TextBlock Text="Read, search, and select the source without changing it." Foreground="{StaticResource MutedBrush}"/></StackPanel>
+                    </DockPanel>
+                    <Border Grid.Row="1" Background="#FFF8ED" BorderBrush="#E6CEAA" BorderThickness="1" Padding="12,8" Margin="0,0,0,12">
+                        <DockPanel>
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                <Button x:Name="ReconnectButton" Content="Choose source" Padding="10,5" Click="ChooseSource_Click"/>
+                                <Button Content="Open externally" Padding="10,5" Margin="8,0,0,0" Click="OpenSource_Click"/>
+                            </StackPanel>
+                            <StackPanel><TextBlock x:Name="SourceFileText" Text="No source connected" FontWeight="SemiBold"/><TextBlock x:Name="SourceHealthText" Text="Choose a DOCX or text document to begin." Foreground="{StaticResource MutedBrush}" FontSize="12"/></StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Grid.Row="2" Background="{StaticResource PaperBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                        <RichTextBox x:Name="SourceViewer" IsReadOnly="True" BorderThickness="0" Background="Transparent" Padding="42,32" FontSize="15" SelectionChanged="SourceViewer_SelectionChanged" VerticalScrollBarVisibility="Auto"/>
+                    </Border>
+                </Grid>
+
+                <Grid x:Name="RubricPage" Margin="22,18" Visibility="Collapsed">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <DockPanel Margin="0,0,0,14">
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                            <ComboBox x:Name="CriterionFilter" Width="180" SelectionChanged="CriterionFilter_SelectionChanged">
+                                <ComboBoxItem Content="All criteria" IsSelected="True"/><ComboBoxItem Content="Unrated"/><ComboBoxItem Content="Evidence missing"/><ComboBoxItem Content="Low ratings"/><ComboBoxItem Content="Canon-related"/>
+                            </ComboBox>
+                            <Button Content="Next unresolved" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" Click="NextUnresolved_Click"/>
+                        </StackPanel>
+                        <StackPanel><TextBlock x:Name="RubricHeading" Text="Rubric" Style="{StaticResource PaneHeading}"/><TextBlock x:Name="RubricDescription" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/></StackPanel>
+                    </DockPanel>
+                    <Border Grid.Row="1" Background="#F7F7F3" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="12" Margin="0,0,0,12">
+                        <DockPanel><TextBlock x:Name="CategoryProgressText" Text="Choose a category" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="J/K move · 0–4 rate · E evidence" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Right"/></DockPanel>
+                    </Border>
+                    <ListBox x:Name="CriteriaList" Grid.Row="2" Background="Transparent" BorderThickness="0" SelectionChanged="CriteriaList_SelectionChanged" VirtualizingPanel.IsVirtualizing="True" ScrollViewer.CanContentScroll="True">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource PaperBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="16" Margin="0,0,0,8">
+                                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <Border Width="24" Height="24" CornerRadius="12" Background="{Binding StatusBrush}" VerticalAlignment="Top"><TextBlock Text="{Binding StatusGlyph}" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                        <StackPanel Grid.Column="1" Margin="8,0,16,0"><TextBlock Text="{Binding Name}" FontWeight="SemiBold"/><TextBlock Text="{Binding Question}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/></StackPanel>
+                                        <TextBlock Grid.Column="2" Text="{Binding RatingLabel}" FontWeight="SemiBold" Foreground="{StaticResource CopperBrush}" VerticalAlignment="Top"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+
+                <Grid x:Name="FindingsPage" Margin="22,18" Visibility="Collapsed">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <DockPanel Margin="0,0,0,14"><Button Content="Add finding" Style="{StaticResource PrimaryButton}" DockPanel.Dock="Right" Click="AddFinding_Click"/><StackPanel><TextBlock Text="Findings" Style="{StaticResource PaneHeading}"/><TextBlock Text="Reviewer guidance anchored to exact source selections." Foreground="{StaticResource MutedBrush}"/></StackPanel></DockPanel>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+                        <ComboBox x:Name="FindingFilter" Width="160" SelectionChanged="FindingFilter_SelectionChanged"><ComboBoxItem Content="All findings" IsSelected="True"/><ComboBoxItem Content="Open"/><ComboBoxItem Content="Canon"/><ComboBoxItem Content="High priority"/><ComboBoxItem Content="Resolved"/></ComboBox>
+                        <TextBlock x:Name="UndoNotice" Visibility="Collapsed" Text="Finding deleted." VerticalAlignment="Center" Margin="16,0,8,0" Foreground="{StaticResource MutedBrush}"/><Button x:Name="UndoDeleteButton" Visibility="Collapsed" Content="Undo" Padding="8,3" Click="UndoDelete_Click"/>
+                    </StackPanel>
+                    <ListBox x:Name="FindingsList" Grid.Row="2" Background="Transparent" BorderThickness="0" SelectionChanged="FindingsList_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource PaperBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="15" Margin="0,0,0,8">
+                                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="6"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <Border Background="{Binding PriorityBrush}" CornerRadius="3"/>
+                                        <StackPanel Grid.Column="1" Margin="12,0"><TextBlock Text="{Binding Excerpt}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><TextBlock Text="{Binding Direction}" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis" Margin="0,5,0,0"/><TextBlock Text="{Binding Location}" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,5,0,0"/></StackPanel>
+                                        <StackPanel Grid.Column="2"><TextBlock Text="{Binding Type}" HorizontalAlignment="Right"/><TextBlock Text="{Binding Status}" Foreground="{StaticResource MutedBrush}" FontSize="12" HorizontalAlignment="Right" Margin="0,5,0,0"/></StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+
+                <Grid x:Name="DecisionPage" Margin="22,18" Visibility="Collapsed">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <StackPanel Margin="0,0,0,14"><TextBlock Text="Decision" Style="{StaticResource PaneHeading}"/><TextBlock Text="Resolve safeguards, finish teaching feedback, and check the export." Foreground="{StaticResource MutedBrush}"/></StackPanel>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="CAPS AND ELIGIBILITY" Style="{StaticResource SectionLabel}" Margin="0,0,0,8"/>
+                            <StackPanel x:Name="CapsPanel"/>
+                            <TextBlock Text="REVIEWER SUMMARY" Style="{StaticResource SectionLabel}" Margin="0,24,0,0"/>
+                            <TextBlock Text="Overall assessment" Style="{StaticResource FieldLabel}"/><TextBox x:Name="OverallNoteBox" AcceptsReturn="True" MinHeight="90" TextWrapping="Wrap" TextChanged="SummaryBox_TextChanged"/>
+                            <TextBlock Text="Best elements to preserve" Style="{StaticResource FieldLabel}"/><TextBox x:Name="BestElementsBox" AcceptsReturn="True" MinHeight="80" TextWrapping="Wrap" TextChanged="SummaryBox_TextChanged"/>
+                            <TextBlock Text="Highest-priority revisions" Style="{StaticResource FieldLabel}"/><TextBox x:Name="PriorityRevisionsBox" AcceptsReturn="True" MinHeight="80" TextWrapping="Wrap" TextChanged="SummaryBox_TextChanged"/>
+                            <TextBlock Text="Next milestone" Style="{StaticResource FieldLabel}"/><TextBox x:Name="NextMilestoneBox" AcceptsReturn="True" MinHeight="70" TextWrapping="Wrap" TextChanged="SummaryBox_TextChanged" Margin="0,0,0,24"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+            <GridSplitter Grid.Column="3" HorizontalAlignment="Stretch" Background="Transparent" ResizeDirection="Columns"/>
+
+            <Border Grid.Column="4" Background="{StaticResource PaperBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1,0,0,0">
+                <Grid Margin="20,18">
+                    <Grid x:Name="DocumentInspector">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <TextBlock Text="REVIEW INSPECTOR" Style="{StaticResource SectionLabel}"/>
+                        <StackPanel Grid.Row="1" Margin="0,16,0,12"><TextBlock Text="Current selection" FontSize="18" FontWeight="SemiBold"/><TextBlock x:Name="SelectionLocationText" Text="Select text in the source" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0"/></StackPanel>
+                        <TextBox x:Name="SelectionPreview" Grid.Row="2" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" Background="#F7F7F3"/>
+                        <StackPanel Grid.Row="3" Margin="0,12,0,0"><Button Content="Create finding from selection" Style="{StaticResource PrimaryButton}" Click="CreateFindingFromSelection_Click"/><Button Content="Attach to active criterion" Margin="0,8,0,0" Click="AttachSelection_Click"/></StackPanel>
+                    </Grid>
+
+                    <Grid x:Name="CriterionInspector" Visibility="Collapsed">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <TextBlock Text="CURRENT CRITERION" Style="{StaticResource SectionLabel}"/>
+                        <StackPanel Grid.Row="1" Margin="0,14,0,12"><TextBlock x:Name="CriterionNameText" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock x:Name="CriterionQuestionText" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,6,0,0"/></StackPanel>
+                        <UniformGrid Grid.Row="2" Columns="5" Margin="0,0,0,12">
+                            <Button x:Name="Rating0" Content="0" Tag="0" Margin="0,0,4,0" Click="Rating_Click" ToolTip="Absent or fundamentally incorrect"/>
+                            <Button x:Name="Rating1" Content="1" Tag="1" Margin="2,0" Click="Rating_Click" ToolTip="Major problems"/>
+                            <Button x:Name="Rating2" Content="2" Tag="2" Margin="2,0" Click="Rating_Click" ToolTip="Partial or inconsistent"/>
+                            <Button x:Name="Rating3" Content="3" Tag="3" Margin="2,0" Click="Rating_Click" ToolTip="Strong with minor issues"/>
+                            <Button x:Name="Rating4" Content="4" Tag="4" Margin="4,0,0,0" Click="Rating_Click" ToolTip="Exceptional and evidenced"/>
+                        </UniformGrid>
+                        <StackPanel Grid.Row="3"><TextBlock Text="Evidence and reviewer note" Style="{StaticResource FieldLabel}" Margin="0,0,0,5"/><TextBox x:Name="EvidenceBox" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" MinHeight="170" TextChanged="EvidenceBox_TextChanged"/><Button Content="Attach current source selection" Margin="0,8,0,0" Click="AttachSelection_Click"/></StackPanel>
+                        <DockPanel Grid.Row="4" Margin="0,14,0,0"><Button Content="Previous" DockPanel.Dock="Left" Click="PreviousCriterion_Click"/><Button Content="Next" DockPanel.Dock="Right" Click="NextCriterion_Click"/><Button Content="Add related finding" Margin="8,0" Click="AddRelatedFinding_Click"/></DockPanel>
+                    </Grid>
+
+                    <ScrollViewer x:Name="FindingInspector" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <DockPanel><Button Content="Delete" DockPanel.Dock="Right" Padding="8,4" Click="DeleteFinding_Click"/><TextBlock Text="FINDING DETAILS" Style="{StaticResource SectionLabel}" VerticalAlignment="Center"/></DockPanel>
+                            <TextBlock Text="Exact selection" Style="{StaticResource FieldLabel}"/><TextBox x:Name="FindingSelectionBox" AcceptsReturn="True" MinHeight="75" TextWrapping="Wrap" TextChanged="FindingEditor_TextChanged"/>
+                            <TextBlock Text="Source location" Style="{StaticResource FieldLabel}"/><TextBox x:Name="FindingLocationBox" TextChanged="FindingEditor_TextChanged"/>
+                            <TextBlock Text="Type" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="FindingTypeBox" SelectionChanged="FindingEditor_Changed"><ComboBoxItem Content="Comment"/><ComboBoxItem Content="Mechanical correction"/><ComboBoxItem Content="Canon"/><ComboBoxItem Content="Question"/></ComboBox>
+                            <TextBlock Text="Priority" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="FindingPriorityBox" SelectionChanged="FindingEditor_Changed"><ComboBoxItem Content="P0 — Blocking"/><ComboBoxItem Content="P1 — High"/><ComboBoxItem Content="P2 — Moderate"/><ComboBoxItem Content="P3 — Minor"/></ComboBox>
+                            <TextBlock Text="Reviewer direction" Style="{StaticResource FieldLabel}"/><TextBox x:Name="FindingDirectionBox" AcceptsReturn="True" MinHeight="95" TextWrapping="Wrap" TextChanged="FindingEditor_TextChanged"/>
+                            <TextBlock Text="Mechanical correction only" Style="{StaticResource FieldLabel}"/><TextBox x:Name="FindingCorrectionBox" AcceptsReturn="True" MinHeight="70" TextWrapping="Wrap" TextChanged="FindingEditor_TextChanged"/>
+                            <TextBlock Text="Status" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="FindingStatusBox" SelectionChanged="FindingEditor_Changed"><ComboBoxItem Content="Open"/><ComboBoxItem Content="Needs author response"/><ComboBoxItem Content="Resolved"/></ComboBox>
+                            <StackPanel x:Name="CanonFields" Visibility="Collapsed">
+                                <TextBlock Text="Canon classification" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="CanonClassBox" SelectionChanged="FindingEditor_Changed"><ComboBoxItem Content="Confirmed canon"/><ComboBoxItem Content="Reasonable inference"/><ComboBoxItem Content="Speculation"/><ComboBoxItem Content="Proposed lore"/><ComboBoxItem Content="Contradiction"/></ComboBox>
+                                <TextBlock Text="Reference" Style="{StaticResource FieldLabel}"/><TextBox x:Name="CanonReferenceBox" TextChanged="FindingEditor_TextChanged"/>
+                                <TextBlock Text="Severity" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="CanonSeverityBox" SelectionChanged="FindingEditor_Changed"><ComboBoxItem Content="Blocking"/><ComboBoxItem Content="High"/><ComboBoxItem Content="Moderate"/><ComboBoxItem Content="Minor"/></ComboBox>
+                                <TextBlock Text="Tier effect" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="FindingCapBox" SelectionChanged="FindingEditor_Changed"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Grid x:Name="DecisionInspector" Visibility="Collapsed">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <TextBlock Text="DECISION PREVIEW" Style="{StaticResource SectionLabel}"/>
+                        <TextBlock x:Name="DecisionTierText" Grid.Row="1" Text="Unscored" FontSize="34" FontWeight="Bold" Foreground="{StaticResource InkBrush}" Margin="0,14,0,0"/>
+                        <TextBlock x:Name="DecisionVerdictText" Grid.Row="2" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,18"/>
+                        <StackPanel Grid.Row="3"><TextBlock Text="COMPLETION CHECKLIST" Style="{StaticResource SectionLabel}" Margin="0,0,0,8"/><ListBox x:Name="CompletionList" BorderThickness="0" Background="Transparent"><ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,3"/></DataTemplate></ListBox.ItemTemplate></ListBox></StackPanel>
+                        <StackPanel Grid.Row="4"><Button Content="Preview editorial report" Style="{StaticResource PrimaryButton}" Click="PreviewReport_Click"/><Button Content="Export comment log" Margin="0,8,0,0" Click="ExportComments_Click"/></StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border x:Name="PropertiesDrawer" Grid.Column="2" Grid.ColumnSpan="3" Width="430" HorizontalAlignment="Right" Background="{StaticResource PaperBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1,0,0,0" Visibility="Collapsed" Panel.ZIndex="10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24"><DockPanel><Button Content="Close" DockPanel.Dock="Right" Style="{StaticResource QuietButton}" Click="PropertiesClose_Click"/><TextBlock Text="Review properties" Style="{StaticResource PaneHeading}"/></DockPanel>
+                    <TextBlock Text="Title" Style="{StaticResource FieldLabel}"/><TextBox x:Name="PropertyTitleBox" TextChanged="Properties_TextChanged"/>
+                    <TextBlock Text="Author" Style="{StaticResource FieldLabel}"/><TextBox x:Name="PropertyAuthorBox" TextChanged="Properties_TextChanged"/>
+                    <TextBlock Text="Reviewer" Style="{StaticResource FieldLabel}"/><TextBox x:Name="PropertyReviewerBox" TextChanged="Properties_TextChanged"/>
+                    <TextBlock Text="Review date" Style="{StaticResource FieldLabel}"/><TextBox x:Name="PropertyDateBox" TextChanged="Properties_TextChanged"/>
+                    <TextBlock Text="Material type" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="PropertyTypeBox" SelectionChanged="Properties_Changed"><ComboBoxItem Content="Entry"/><ComboBoxItem Content="Story"/><ComboBoxItem Content="Group of Interest"/></ComboBox>
+                    <TextBlock Text="Status" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="PropertyStatusBox" SelectionChanged="Properties_Changed"><ComboBoxItem Content="Official submission"/><ComboBoxItem Content="Sandbox"/><ComboBoxItem Content="Proposed lore"/><ComboBoxItem Content="Provisional"/></ComboBox>
+                    <TextBlock Text="Intended effect" Style="{StaticResource FieldLabel}"/><TextBox x:Name="PropertyEffectBox" AcceptsReturn="True" MinHeight="90" TextWrapping="Wrap" TextChanged="Properties_TextChanged"/>
+                    <TextBlock Text="Source" Style="{StaticResource FieldLabel}"/><TextBlock x:Name="PropertySourceText" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/><Button Content="Reconnect source" Margin="0,8,0,0" Click="ChooseSource_Click"/>
+                </StackPanel></ScrollViewer>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="3" Background="{StaticResource InkBrush}">
+            <DockPanel Margin="12,0"><TextBlock x:Name="StatusRightText" Text="Local-first · no network access" Foreground="#B9C5C9" FontSize="12" DockPanel.Dock="Right" VerticalAlignment="Center"/><TextBlock x:Name="StatusText" Text="Ready" Foreground="White" FontSize="12" VerticalAlignment="Center"/></DockPanel>
+        </Border>
+
+        <Border x:Name="LibraryOverlay" Grid.Row="0" Grid.RowSpan="4" Background="{StaticResource CanvasBrush}" Panel.ZIndex="50">
+            <Grid Margin="60,44"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                <DockPanel><StackPanel Orientation="Horizontal" DockPanel.Dock="Right"><Button Content="Open existing" Click="OpenReview_Click" Margin="0,0,8,0"/><Button Content="New review" Style="{StaticResource PrimaryButton}" Click="NewReview_Click"/></StackPanel><StackPanel><TextBlock Text="CHC Review Studio" FontSize="30" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}"/><TextBlock Text="Archive workbench for evidence-led editorial review" Foreground="{StaticResource MutedBrush}" Margin="0,5,0,0"/></StackPanel></DockPanel>
+                <Border Grid.Row="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Margin="0,28,0,22"/>
+                <Grid Grid.Row="2"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions><TextBlock Text="RECENT REVIEWS" Style="{StaticResource SectionLabel}" Margin="0,0,0,12"/><ListBox x:Name="RecentReviewsList" Grid.Row="1" Background="Transparent" BorderThickness="0" MouseDoubleClick="RecentReviewsList_MouseDoubleClick"><ListBox.ItemTemplate><DataTemplate><Border Background="{StaticResource PaperBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="18" Margin="0,0,0,9" CornerRadius="4"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="{Binding Title}" FontSize="17" FontWeight="SemiBold"/><TextBlock Text="{Binding Details}" Foreground="{StaticResource MutedBrush}" Margin="0,5,0,0"/><TextBlock Text="{Binding Path}" Foreground="{StaticResource MutedBrush}" FontFamily="Consolas" FontSize="11" Margin="0,7,0,0"/></StackPanel><TextBlock Grid.Column="1" Text="{Binding Progress}" FontWeight="SemiBold" Foreground="{StaticResource CopperBrush}" VerticalAlignment="Center" Margin="18,0,14,0"/><Button Grid.Column="2" Content="Open" Tag="{Binding}" VerticalAlignment="Center" Click="RecentOpen_Click"/></Grid></Border></DataTemplate></ListBox.ItemTemplate></ListBox></Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
